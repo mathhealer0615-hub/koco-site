@@ -182,8 +182,10 @@ export default function Home() {
   const [currentStep, setCurrentStep] = useState(0);
   const [name, setName] = useState("");
   const [birth, setBirth] = useState({ year: "", month: "", day: "" });
+  const [language, setLanguage] = useState<"KR" | "CN" | "EN">("KR");
 
   const current = steps[currentStep];
+  const settlementRate = Math.round(((currentStep + 1) / steps.length) * 100);
 
   return (
     <main className="min-h-screen bg-black text-white overflow-hidden">
@@ -354,32 +356,62 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_50%)]" />
 
           <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl flex-col">
-            <header className="flex items-center justify-between">
-              <button
-                onClick={() => setScreen("home")}
-                className="text-sm text-zinc-500 transition hover:text-white"
-              >
-                ← 처음으로
-              </button>
+           <header className="flex items-center justify-between gap-4">
+  <button
+    onClick={() => setScreen("home")}
+    className="text-sm text-zinc-500 transition hover:text-white"
+  >
+    ← 처음으로
+  </button>
 
-              <div className="text-center">
-                <p className="koco-glitter text-2xl font-black tracking-tight">KOCO</p>
-                <p className="mt-1 text-xs text-rose-400">你的韩国留学全能秘书</p>
-              </div>
+  <div className="text-center">
+    <p className="koco-glitter text-2xl font-black tracking-tight">KOCO</p>
+    <p className="mt-1 text-xs text-rose-400">你的韩国留学全能秘书</p>
+  </div>
 
-              <p className="text-right text-sm text-zinc-500">
-                {name ? `${name}님 반갑습니다` : "반갑습니다"}
-                <br />
-                <span>{current.step} / 15</span>
-              </p>
-            </header>
+  <div className="flex items-center gap-4">
+    <div className="hidden text-right text-sm text-zinc-500 md:block">
+      {name ? `${name}님 반갑습니다` : "반갑습니다"}
+      <br />
+      <span>{current.step} / 15</span>
+    </div>
 
-            <div className="mt-8 h-2 overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full bg-blue-500 transition-all duration-500"
-                style={{ width: `${((currentStep + 1) / 15) * 100}%` }}
-              />
-            </div>
+    <div className="flex rounded-full border border-white/10 bg-white/[0.04] p-1 text-xs font-bold text-zinc-400 backdrop-blur-xl">
+      {(["KR", "CN", "EN"] as const).map((lang) => (
+        <button
+          key={lang}
+          onClick={() => setLanguage(lang)}
+          className={`rounded-full px-3 py-2 transition ${
+            language === lang
+              ? "bg-blue-600 text-white shadow-[0_0_18px_rgba(37,99,235,0.55)]"
+              : "hover:text-blue-300"
+          }`}
+        >
+          {lang}
+        </button>
+      ))}
+    </div>
+  </div>
+</header>
+            <div className="mt-8">
+  <div className="mb-3 flex items-center justify-between">
+    <p className="text-sm font-semibold text-zinc-400">
+      나의 정착률{" "}
+      <span className="text-blue-300">{settlementRate}%</span>
+    </p>
+
+    <p className="text-sm text-zinc-500">
+      STEP {current.step} / {steps.length}
+    </p>
+  </div>
+
+  <div className="h-2 overflow-hidden rounded-full bg-white/10">
+    <div
+      className="h-full rounded-full bg-blue-500 transition-all duration-500 shadow-[0_0_18px_rgba(59,130,246,0.8)]"
+      style={{ width: `${settlementRate}%` }}
+    />
+  </div>
+</div>
 
             <div className="grid flex-1 items-center gap-8 py-10 md:grid-cols-[120px_1fr_120px]">
               <button
